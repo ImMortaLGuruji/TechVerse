@@ -15,5 +15,5 @@
 ## 3. Versioned REST API + jQuery AJAX (`TechVerse_v2.0` `/api/v1`)
 
 - **Structure:** Stateless JSON endpoints under `/api/v1` (`ResourceController`, `ApiAuthFilter` with SHA-256 Bearer tokens, CORS) consumed asynchronously by `public/assets/js/api-client.js` using jQuery 3 (`$.ajax`, `$.getJSON`).
-- **Gains:** Decouples backend data/rules from the frontend—mobile apps, SPAs, and Postman can consume the exact same `/api/v1` contract; interactive UI updates (such as posting comments) happen without full page reloads.
+- **Gains:** Decouples backend data/rules from the frontend: mobile apps, SPAs, and Postman can consume the exact same `/api/v1` contract; interactive UI updates (such as posting comments) happen without full page reloads.
 - **Trade-offs:** Requires explicit HTTP status codes (`200`, `201`, `401`, `403`, `404`, `422`), token lifecycle management (`api_tokens`), and careful client-side state/error handling.

@@ -1,4 +1,4 @@
-# TechVerse — Technology News & Editorial Publishing Service
+# TechVerse - Technology News & Editorial Publishing Service
 
 [![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://www.php.net/)
 [![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4.7-EF4444.svg)](https://codeigniter.com/)

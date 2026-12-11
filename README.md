@@ -1,9 +1,9 @@
-# TechVerse — Web Technologies Project (`ECS303`)
+# TechVerse - Web Technologies Project (`ECS303`)
 
 This repository contains the two progressive builds of the **TechVerse** technology news platform developed for **ECS303: Web Technologies**:
 
-- **`TechVerse_v1.0/`** — Mid-semester build: semantic HTML5 + Bootstrap 5 wireframe screens and a plain PHP + MySQL (PDO) News App with public feeds, search, category/article CRUD, and session authentication.
-- **`TechVerse_v2.0/`** — Final build: redeveloped in **CodeIgniter 4 MVC** with database migrations/seeders, 4-role access control (`reader`, `reporter`, `editor`, `admin`), comment moderation, pagination, a versioned **`/api/v1` REST API** (Bearer token auth), and a **jQuery 3 AJAX** client.
+- **`TechVerse_v1.0/`** - Mid-semester build: semantic HTML5 + Bootstrap 5 wireframe screens and a plain PHP + MySQL (PDO) News App with public feeds, search, category/article CRUD, and session authentication.
+- **`TechVerse_v2.0/`** - Final build: redeveloped in **CodeIgniter 4 MVC** with database migrations/seeders, 4-role access control (`reader`, `reporter`, `editor`, `admin`), comment moderation, pagination, a versioned **`/api/v1` REST API** (Bearer token auth), and a **jQuery 3 AJAX** client.
 
 ## Student Details
 

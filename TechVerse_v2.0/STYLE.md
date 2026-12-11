@@ -17,4 +17,4 @@
 
 - Bounded Bootstrap 5 container layout with a 6px base spacing rhythm.
 - Flat surfaces with crisp 1px borders (`0px` border radius on editorial cards and primary buttons).
-- Subtle transitions (`220ms`–`250ms`, `cubic-bezier(0.2, 0.7, 0.2, 1)`) and ambient WebGL shader background (`public/assets/js/webgl-field.js`) with `prefers-reduced-motion` support.
+- Subtle transitions (`220ms` to `250ms`, `cubic-bezier(0.2, 0.7, 0.2, 1)`) and ambient WebGL shader background (`public/assets/js/webgl-field.js`) with `prefers-reduced-motion` support.
