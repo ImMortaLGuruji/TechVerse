@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sci-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sci-grad)" />
+  <ellipse cx="400" cy="250" rx="180" ry="70" fill="none" stroke="#a855f7" stroke-width="2" transform="rotate(30 400 250)"/>
+  <ellipse cx="400" cy="250" rx="180" ry="70" fill="none" stroke="#38bdf8" stroke-width="2" transform="rotate(-30 400 250)"/>
+  <ellipse cx="400" cy="250" rx="180" ry="70" fill="none" stroke="#34d399" stroke-width="2" transform="rotate(90 400 250)"/>
+  <circle cx="400" cy="250" r="16" fill="#f43f5e"/>
+</svg>

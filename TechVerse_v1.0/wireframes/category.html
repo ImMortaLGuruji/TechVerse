@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireframe — Category | TechVerse</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <style>
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .wf-card {
+        border: 2px solid #222;
+        background: #fff;
+      }
+      .wf-tile {
+        border: 2px solid #222;
+        background: #f4f4f4;
+      }
+      .wf-img {
+        border: 2px solid #222;
+        background: #e9e9e9;
+        min-height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom border-2 border-dark py-3 bg-white">
+      <div
+        class="container d-flex flex-wrap align-items-center justify-content-between gap-3"
+      >
+        <a
+          href="index.html"
+          class="navbar-brand fw-bold fs-4 text-dark text-decoration-none"
+          >[LOGO] TechVerse</a
+        >
+        <nav aria-label="Main navigation">
+          <ul class="nav gap-2">
+            <li class="nav-item">
+              <a href="index.html" class="btn btn-outline-dark btn-sm">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="category.html" class="btn btn-dark btn-sm">Topics</a>
+            </li>
+            <li class="nav-item">
+              <a href="search.html" class="btn btn-outline-dark btn-sm"
+                >Search</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container my-4 flex-grow-1">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small">
+          <li class="breadcrumb-item">
+            <a href="index.html" class="text-dark">Home</a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Explore Topics
+          </li>
+        </ol>
+      </nav>
+
+      <h1 class="h3 fw-bold mb-3">Explore Topics</h1>
+      <section
+        class="row row-cols-2 row-cols-md-4 g-3 mb-5"
+        aria-label="Topic Tiles"
+      >
+        <div class="col">
+          <a
+            href="category.html"
+            class="card wf-tile p-3 text-center text-dark text-decoration-none fw-bold"
+            >[ICON] AI</a
+          >
+        </div>
+        <div class="col">
+          <a
+            href="category.html"
+            class="card wf-tile p-3 text-center text-dark text-decoration-none fw-bold"
+            >[ICON] Space</a
+          >
+        </div>
+        <div class="col">
+          <a
+            href="category.html"
+            class="card wf-tile p-3 text-center text-dark text-decoration-none fw-bold"
+            >[ICON] Startups</a
+          >
+        </div>
+        <div class="col">
+          <a
+            href="category.html"
+            class="card wf-tile p-3 text-center text-dark text-decoration-none fw-bold"
+            >[ICON] Security</a
+          >
+        </div>
+      </section>
+
+      <div class="row g-4">
+        <section class="col-lg-8" aria-label="Filtered Articles">
+          <h2 class="h5 fw-bold border-bottom border-dark pb-2 mb-3">
+            Articles in Topic
+          </h2>
+          <div class="row row-cols-1 row-cols-md-2 g-3">
+            <div class="col">
+              <article class="card wf-card h-100">
+                <div class="wf-img">[ IMAGE ]</div>
+                <div class="card-body">
+                  <h3 class="h6 fw-bold">
+                    <a
+                      href="article.html"
+                      class="text-dark text-decoration-none"
+                      >Topic Article 1</a
+                    >
+                  </h3>
+                  <p class="small text-secondary mb-0">Summary placeholder.</p>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card wf-card h-100">
+                <div class="wf-img">[ IMAGE ]</div>
+                <div class="card-body">
+                  <h3 class="h6 fw-bold">
+                    <a
+                      href="article.html"
+                      class="text-dark text-decoration-none"
+                      >Topic Article 2</a
+                    >
+                  </h3>
+                  <p class="small text-secondary mb-0">Summary placeholder.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <aside class="col-lg-4" aria-label="Popular Right Now">
+          <div class="wf-tile p-3">
+            <h2 class="h5 fw-bold border-bottom border-dark pb-2 mb-3">
+              Popular Right Now
+            </h2>
+            <ol class="ps-3 mb-0">
+              <li class="mb-2">
+                <a href="article.html" class="text-dark">Popular Story #1</a>
+              </li>
+              <li class="mb-2">
+                <a href="article.html" class="text-dark">Popular Story #2</a>
+              </li>
+              <li>
+                <a href="article.html" class="text-dark">Popular Story #3</a>
+              </li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="border-top border-2 border-dark py-3 mt-auto bg-light">
+      <div class="container small">
+        TechVerse Wireframe &bull; Category Screen
+      </div>
+    </footer>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

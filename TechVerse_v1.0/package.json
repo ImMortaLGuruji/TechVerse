@@ -1,0 +1,11 @@
+{
+  "name": "techverse",
+  "version": "1.0.0",
+  "description": "TechVerse - Technology News & Editorial Platform (PHP PDO & MySQL)",
+  "private": true,
+  "scripts": {
+    "start": "php -S 0.0.0.0:8000 router.php",
+    "test": "php tests/test-service.php",
+    "test:http": "php tests/test-http-e2e.php"
+  }
+}

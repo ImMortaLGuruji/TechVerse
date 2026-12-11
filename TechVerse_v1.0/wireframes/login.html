@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireframe — Login | TechVerse</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <style>
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .wf-card {
+        border: 2px solid #222;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom border-2 border-dark py-3 bg-white">
+      <div class="container d-flex align-items-center justify-content-between">
+        <a
+          href="index.html"
+          class="navbar-brand fw-bold fs-4 text-dark text-decoration-none"
+          >[LOGO] TechVerse</a
+        >
+        <a href="index.html" class="btn btn-outline-dark btn-sm"
+          >&larr; Back to Site</a
+        >
+      </div>
+    </header>
+
+    <main class="container my-auto py-5">
+      <div class="row justify-content-center">
+        <div class="col-sm-8 col-md-6 col-lg-4">
+          <section class="wf-card p-4" aria-label="Login Form">
+            <h1 class="h4 fw-bold text-center mb-1">Editorial Sign In</h1>
+            <p class="small text-muted text-center mb-4">
+              Enter staff credentials
+            </p>
+            <form action="admin-articles.html">
+              <div class="mb-3">
+                <label for="wf-email" class="form-label small fw-bold"
+                  >Email</label
+                >
+                <input
+                  id="wf-email"
+                  type="email"
+                  class="form-control border-dark"
+                  placeholder="admin@techverse.io"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="wf-password" class="form-label small fw-bold"
+                  >Password</label
+                >
+                <input
+                  id="wf-password"
+                  type="password"
+                  class="form-control border-dark"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-dark w-100">Sign In</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="border-top border-2 border-dark py-3 mt-auto bg-light">
+      <div class="container small">TechVerse Wireframe &bull; Login Screen</div>
+    </footer>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireframe — Admin Article List | TechVerse</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <style>
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .wf-card {
+        border: 2px solid #222;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom border-2 border-dark py-3 bg-dark text-white">
+      <div
+        class="container-fluid px-4 d-flex align-items-center justify-content-between"
+      >
+        <span class="fw-bold fs-5">[LOGO] TechVerse Admin</span>
+        <nav class="d-flex gap-2">
+          <a href="index.html" class="btn btn-outline-light btn-sm"
+            >Live Site</a
+          >
+          <a href="login.html" class="btn btn-outline-light btn-sm">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container-fluid px-4 my-4 flex-grow-1">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0">Articles Management</h1>
+        <a href="article-form.html" class="btn btn-dark btn-sm"
+          >+ Create Article</a
+        >
+      </div>
+
+      <section class="row g-3 mb-4" aria-label="KPI Summary">
+        <div class="col-6 col-md-3">
+          <div class="wf-card p-3">
+            <small class="text-muted">TOTAL</small>
+            <div class="h4 fw-bold mb-0">12</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="wf-card p-3">
+            <small class="text-muted">PUBLISHED</small>
+            <div class="h4 fw-bold mb-0">10</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="wf-card p-3">
+            <small class="text-muted">DRAFTS</small>
+            <div class="h4 fw-bold mb-0">2</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="wf-card p-3">
+            <small class="text-muted">TOPICS</small>
+            <div class="h4 fw-bold mb-0">6</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wf-card p-3" aria-label="Articles Table">
+        <div class="table-responsive">
+          <table class="table table-bordered border-dark align-middle mb-0">
+            <thead class="table-light border-dark">
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sample Headline #1</td>
+                <td>AI</td>
+                <td>Author Name</td>
+                <td>Published</td>
+                <td>
+                  <a
+                    href="article-form.html"
+                    class="btn btn-outline-dark btn-sm"
+                    >Edit</a
+                  >
+                  <a href="article.html" class="btn btn-outline-dark btn-sm"
+                    >View</a
+                  >
+                  <button type="button" class="btn btn-outline-dark btn-sm">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Sample Headline #2</td>
+                <td>Space</td>
+                <td>Author Name</td>
+                <td>Draft</td>
+                <td>
+                  <a
+                    href="article-form.html"
+                    class="btn btn-outline-dark btn-sm"
+                    >Edit</a
+                  >
+                  <a href="article.html" class="btn btn-outline-dark btn-sm"
+                    >View</a
+                  >
+                  <button type="button" class="btn btn-outline-dark btn-sm">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top border-2 border-dark py-3 mt-auto bg-light">
+      <div class="container-fluid px-4 small">
+        TechVerse Wireframe &bull; Admin Article List Screen
+      </div>
+    </footer>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

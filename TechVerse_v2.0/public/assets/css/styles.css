@@ -1,0 +1,1024 @@
+/* ==========================================================================
+   TechVerse — Editorial Design System
+   Conforming strictly to STYLE.md specification with enhanced aesthetics
+   ========================================================================== */
+
+/* 1. Design Tokens (Directly from STYLE.md Frontmatter) */
+:root {
+  /* Core Palette */
+  --color-primary: #4B7A3D;          /* Main accent (Forest / Moss Green) */
+  --color-primary-hover: #385d2d;    /* Deepened moss on hover */
+  --color-primary-light: rgba(75, 122, 61, 0.12); /* Subtle moss tint */
+  --color-primary-glow: rgba(75, 122, 61, 0.25);
+  --color-secondary: #F3EAD9;        /* Supporting warm parchment */
+  --color-tertiary: #EFE5D3;         /* Reserved accent for supporting contrast */
+  --color-neutral: #2B2A24;          /* Neutral foundation (Charcoal Bistre) */
+  --color-neutral-muted: #5A574C;    /* Muted charcoal for subtitles */
+  --color-canvas: #F7F3EB;           /* Warm, tactile paper canvas background */
+  --color-surface: #FFFFFF;          /* Crisp flat card surface */
+  --color-surface-subtle: #FAF7F2;   /* Subtle inner card fill */
+  --color-surface-alt: #F2ECE0;      /* Slightly deeper parchment surface */
+  --color-border: rgba(43, 42, 36, 0.14);
+  --color-border-hover: rgba(43, 42, 36, 0.40);
+  --color-border-strong: #2B2A24;
+  --color-border-subtle: rgba(43, 42, 36, 0.08);
+
+  /* Text Roles */
+  --color-text-primary: #2B2A24;     /* Primary reading text */
+  --color-text-secondary: #4B7A3D;   /* Secondary accent text */
+  --color-text-muted: #736F62;       /* Editorial metadata muted */
+  --color-accent: #4B7A3D;
+
+  /* Typography Fonts */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography Scales (STYLE.md) */
+  --type-display-lg-font: var(--font-display);
+  --type-display-lg-size: clamp(34px, 2.5rem + 1.6vw, 54px);
+  --type-display-lg-weight: 600;
+  --type-display-lg-line: 1.12;
+  --type-display-lg-spacing: -0.012em;
+
+  --type-body-md-font: var(--font-body);
+  --type-body-md-size: 16px;
+  --type-body-md-weight: 400;
+  --type-body-md-line: 1.75;
+
+  --type-label-md-font: var(--font-mono);
+  --type-label-md-size: 10px;
+  --type-label-md-weight: 500;
+  --type-label-md-line: 16px;
+  --type-label-md-spacing: 2px;
+
+  /* Geometric Corner Radius (STYLE.md rounded.md: "0px") */
+  --radius-md: 0px;
+
+  /* Spacing Rhythm (Base: 6px, scale: 6px, 9px, 12.27px, 13px, 14px, 16.36px, 20px, 30px, 33.85px) */
+  --space-base: 6px;
+  --space-sm: 6px;
+  --space-md: 9px;
+  --space-lg: 12.27px;
+  --space-xl: 13px;
+  --space-14: 14px;
+  --space-16: 16.36px;
+  --space-20: 20px;
+  --space-30: 30px;
+  --space-section: 33.85px;
+
+  /* Motion (STYLE.md: minimal, durations 220ms, 1000ms, 250ms) */
+  --transition-fast: 220ms ease;
+  --transition-smooth: 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --transition-long: 1000ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* 2. Global Resets & HTML Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Completely hide/disable browser scrollbars across all modern browsers while keeping scrolling smooth */
+html, body, * {
+  scrollbar-width: none !important;            /* Firefox */
+  -ms-overflow-style: none !important;         /* IE 10+ and Edge Legacy */
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;                    /* Chrome, Safari, Edge, WebKit */
+  width: 0px !important;
+  height: 0px !important;
+  background: transparent !important;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  overflow-x: hidden !important;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden !important;
+  max-width: 100%;
+}
+
+/* 3. The Atmosphere & Wall Composition (#wall, #gl per STYLE.md) */
+#wall {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  overflow-x: hidden;
+}
+
+#gl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+}
+
+header, main, footer, nav, aside, .sticky-top, .fixed-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reading Progress Bar (Fixed on Top of Screen) */
+#reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background-color: var(--color-primary);
+  z-index: 9999;
+  transition: width 0.1s ease-out;
+  pointer-events: none;
+}
+
+/* 4. Strict 0px Radius Architecture (STYLE.md rounded.md: "0px") */
+.rounded,
+.rounded-0,
+.rounded-1,
+.rounded-2,
+.rounded-3,
+.rounded-4,
+.rounded-5,
+.rounded-circle,
+.rounded-pill,
+.card,
+.btn,
+.badge,
+.alert,
+.form-control,
+.form-select,
+.input-group-text,
+.list-group-item,
+.modal-content,
+.offcanvas,
+.dropdown-menu,
+.table-responsive,
+.nav-pills .nav-link,
+figure,
+img {
+  border-radius: var(--radius-md) !important;
+}
+
+/* 5. Typography Hierarchy */
+h1, h2, h3, h4, h5, h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
+.page-heading, .article-title, .navbar-brand {
+  font-family: var(--type-display-lg-font);
+  font-weight: 600;
+  letter-spacing: var(--type-display-lg-spacing);
+  color: var(--color-text-primary);
+  line-height: 1.15;
+  margin-top: 0;
+}
+
+.display-lg,
+.display-4,
+.article-title {
+  font-size: var(--type-display-lg-size);
+  line-height: var(--type-display-lg-line);
+  letter-spacing: var(--type-display-lg-spacing);
+  font-weight: 600;
+}
+
+h2, .h2 {
+  font-size: clamp(1.65rem, 2vw, 2.15rem);
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+h3, .h3 {
+  font-size: clamp(1.35rem, 1.5vw, 1.7rem);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+h4, .h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+h5, .h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+h6, .h6 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Label-MD & Monospace Micro-Typography (STYLE.md) */
+.label-md,
+.mono-label,
+.badge,
+.breadcrumb,
+.nav-link,
+.card-header,
+.top-meta,
+.table th,
+.dropdown-header,
+.btn {
+  font-family: var(--type-label-md-font);
+  font-size: var(--type-label-md-size);
+  font-weight: var(--type-label-md-weight);
+  line-height: var(--type-label-md-line);
+  letter-spacing: var(--type-label-md-spacing);
+  text-transform: uppercase;
+}
+
+/* 6. Layout Framing: Expansive Flex Composition with Bounded Content */
+.container,
+.container-lg,
+.container-md,
+.container-xl {
+  max-width: 1400px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-20);
+  padding-right: var(--space-20);
+}
+
+@media (min-width: 1600px) {
+  .container,
+  .container-lg,
+  .container-md,
+  .container-xl {
+    max-width: 1520px;
+  }
+}
+
+.main-content {
+  flex: 1 0 auto;
+  padding-top: var(--space-20);
+  padding-bottom: var(--space-section);
+}
+
+/* 7. Masthead Header (STYLE.md header.mast) */
+.edition-bar {
+  background-color: var(--color-neutral);
+  color: var(--color-secondary);
+  font-family: var(--type-label-md-font);
+  font-size: 9px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(243, 234, 217, 0.15);
+  padding: 5px 0;
+}
+
+.edition-bar a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.edition-bar a:hover {
+  color: #FFFFFF;
+}
+
+header.mast,
+.site-header {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--color-neutral);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 1px 4px rgba(43, 42, 36, 0.06);
+  transition: background-color var(--transition-fast);
+}
+
+.mast-brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-neutral);
+  text-decoration: none;
+  margin: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mast-brand-title:hover {
+  color: var(--color-primary);
+}
+
+.mast-brand-subtitle {
+  font-family: var(--type-label-md-font);
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  color: var(--color-neutral-muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.mast-nav-strip .nav-link,
+.site-header .nav-link {
+  color: var(--color-neutral) !important;
+  font-family: var(--type-label-md-font);
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 10px 14px;
+  position: relative;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  text-decoration: none;
+}
+
+.mast-nav-strip .nav-link:hover,
+.site-header .nav-link:hover {
+  color: var(--color-primary) !important;
+  background-color: var(--color-primary-light);
+}
+
+.mast-nav-strip .nav-link.active,
+.site-header .nav-link.active {
+  color: var(--color-neutral) !important;
+  font-weight: 600;
+  background-color: var(--color-secondary);
+}
+
+.mast-nav-strip .nav-link.active::after,
+.site-header .nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+}
+
+/* Admin Masthead Variant */
+header.mast-admin {
+  background-color: var(--color-neutral) !important;
+  border-bottom: 2px solid var(--color-primary) !important;
+  color: var(--color-secondary);
+}
+
+header.mast-admin a {
+  color: var(--color-secondary) !important;
+}
+
+header.mast-admin .mast-brand-title {
+  color: var(--color-secondary) !important;
+}
+
+/* 8. Button Components (STYLE.md button-primary & button-link) */
+.btn {
+  font-family: var(--type-label-md-font);
+  font-size: var(--type-label-md-size);
+  font-weight: var(--type-label-md-weight);
+  line-height: var(--type-label-md-line);
+  letter-spacing: var(--type-label-md-spacing);
+  text-transform: uppercase;
+  border-radius: var(--radius-md) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* button-primary: background #2B2A24, text #F3EAD9, padding 13.5px, radius 0px, border 0px none */
+.btn-primary,
+.btn-dark {
+  background-color: var(--color-neutral) !important;
+  color: var(--color-secondary) !important;
+  border: 1px solid var(--color-neutral) !important;
+  padding: 12px 20px;
+}
+
+.btn-primary:hover,
+.btn-dark:hover,
+.btn-primary:focus,
+.btn-dark:focus {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(75, 122, 61, 0.3);
+}
+
+/* button-link: text #2B2A24, padding 0px, radius 0px, border 0px none */
+.btn-link {
+  color: var(--color-neutral) !important;
+  padding: 0px !important;
+  border: 0px none !important;
+  background: transparent !important;
+  text-decoration: none;
+}
+
+.btn-link:hover,
+.btn-link:focus {
+  color: var(--color-primary) !important;
+  text-decoration: none;
+}
+
+/* button-outline: editorial line styling */
+.btn-outline-dark,
+.btn-outline-secondary {
+  background-color: transparent !important;
+  color: var(--color-neutral) !important;
+  border: 1px solid var(--color-border-strong) !important;
+  padding: 11px 18px;
+}
+
+.btn-outline-dark:hover,
+.btn-outline-secondary:hover {
+  background-color: var(--color-neutral) !important;
+  color: var(--color-secondary) !important;
+  border-color: var(--color-neutral) !important;
+}
+
+.btn-light {
+  background-color: var(--color-secondary) !important;
+  color: var(--color-neutral) !important;
+  border: 1px solid var(--color-border) !important;
+  padding: 9px 16px;
+}
+
+.btn-light:hover {
+  background-color: var(--color-tertiary) !important;
+  border-color: var(--color-border-strong) !important;
+}
+
+.btn-sm {
+  padding: 6px 12px !important;
+  font-size: 9px !important;
+}
+
+/* 9. Surface & Elevation Style: Flat with Tactile Contrast */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(43, 42, 36, 0.04) !important;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: 0 6px 16px rgba(43, 42, 36, 0.07) !important;
+}
+
+.card-header {
+  background-color: var(--color-secondary);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-neutral);
+  padding: var(--space-md) var(--space-14);
+}
+
+/* 10. Form Controls & Inputs */
+.form-control,
+.form-select {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  padding: 10px 14px;
+  border-radius: var(--radius-md) !important;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-primary);
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.input-group-text {
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-neutral);
+  border-radius: var(--radius-md) !important;
+  font-family: var(--type-label-md-font);
+}
+
+/* 11. Badges, Chips & Meta Indicators */
+.badge {
+  font-family: var(--type-label-md-font);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-secondary);
+  color: var(--color-neutral);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge.badge-moss,
+.badge.text-bg-success {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--color-primary) !important;
+}
+
+.badge.badge-parchment {
+  background-color: var(--color-secondary) !important;
+  color: var(--color-neutral) !important;
+  border-color: rgba(43, 42, 36, 0.16) !important;
+}
+
+.badge.badge-dark {
+  background-color: var(--color-neutral) !important;
+  color: var(--color-secondary) !important;
+  border-color: var(--color-neutral) !important;
+}
+
+/* 12. Strict Aspect Ratios & Image Media (Prevent CLS) */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Hero Feature Image: 16:9 Aspect Ratio */
+.featured-image-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-neutral);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  margin: 0;
+  position: relative;
+}
+
+.featured-hero-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-smooth);
+}
+
+.featured-image-box:hover .featured-hero-img {
+  transform: scale(1.02);
+}
+
+/* Top News & Trending Cards: Thumbnail on Top, Title Below */
+.trending-news-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.trending-news-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: 0 6px 16px rgba(43, 42, 36, 0.08) !important;
+  transform: translateY(-2px);
+}
+
+.trending-card-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-neutral);
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.trending-card-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-smooth);
+}
+
+.trending-news-card:hover .trending-card-img {
+  transform: scale(1.03);
+}
+
+.trending-rank-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: var(--color-neutral);
+  color: var(--color-secondary);
+  font-family: var(--type-label-md-font);
+  font-size: 8.5px;
+  letter-spacing: 1.5px;
+  padding: 3px 7px;
+  border: 1px solid rgba(243, 234, 217, 0.2);
+  z-index: 2;
+}
+
+.top-news-thumb {
+  width: 104px;
+  height: 65px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  background-color: var(--color-neutral);
+  border: 1px solid var(--color-border);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.top-news-row:hover .top-news-thumb {
+  opacity: 0.92;
+  transform: scale(1.03);
+}
+
+/* Latest News & Category Cards: 16:10 Aspect Ratio */
+.latest-card-img,
+.category-card-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  background-color: var(--color-neutral);
+  border-bottom: 1px solid var(--color-border);
+  transition: transform var(--transition-smooth);
+}
+
+.card:hover .latest-card-img,
+.card:hover .category-card-img {
+  transform: scale(1.025);
+}
+
+/* Article Reader View Hero Image: 16:9 Aspect Ratio */
+.article-detail-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 580px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Search & Saved List Row Thumbnails: 16:10 Aspect Ratio */
+.search-row-thumb,
+.saved-row-thumb {
+  width: 108px;
+  height: 70px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  background-color: var(--color-neutral);
+  border: 1px solid var(--color-border);
+}
+
+/* Admin Table Thumbnails: 4:3 Aspect Ratio */
+.admin-table-thumb {
+  width: 48px;
+  height: 36px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  background-color: var(--color-neutral);
+  border: 1px solid var(--color-border);
+}
+
+/* Form Live Preview Image: 16:9 Aspect Ratio */
+.form-image-preview {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 200px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--color-neutral);
+  border: 1px solid var(--color-border);
+}
+
+/* 13. Editorial Article Reader Styling */
+.article-body {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  line-height: 1.95;
+  color: var(--color-text-primary);
+}
+
+.article-body p {
+  margin-bottom: 1.75rem;
+}
+
+.article-lead {
+  font-size: 1.4rem;
+  line-height: 1.75;
+  color: var(--color-neutral);
+  border-left: 3px solid var(--color-primary);
+  padding-left: var(--space-16);
+  margin-bottom: var(--space-30);
+  font-style: italic;
+  background-color: rgba(243, 234, 217, 0.4);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* First paragraph drop cap for classic magazine editorial */
+.article-body > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.8rem;
+  line-height: 0.85;
+  float: left;
+  margin-right: 10px;
+  margin-bottom: 0px;
+  font-weight: 700;
+  color: var(--color-neutral);
+}
+
+.editorial-pullquote {
+  border-left: 4px solid var(--color-primary);
+  background-color: var(--color-secondary);
+  padding: var(--space-20) var(--space-30);
+  margin: var(--space-30) 0;
+  position: relative;
+}
+
+.editorial-pullquote::before {
+  content: "“";
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  color: rgba(75, 122, 61, 0.2);
+  line-height: 1;
+}
+
+.editorial-pullquote p {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.35;
+  margin-bottom: var(--space-base);
+  color: var(--color-neutral);
+  font-style: italic;
+}
+
+.editorial-pullquote footer {
+  font-family: var(--type-label-md-font);
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Key Takeaways Callout Box */
+.takeaways-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  padding: var(--space-20);
+  margin-bottom: var(--space-30);
+}
+
+.takeaways-box ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.takeaways-box li {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 6px;
+  color: var(--color-text-primary);
+}
+
+/* 14. Top News Sidebar List */
+.top-news-row {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 14px;
+  transition: background-color var(--transition-fast);
+}
+
+.top-news-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.top-news-row a:hover h3 {
+  color: var(--color-primary) !important;
+}
+
+/* Ticker Banner for Wire Feeds */
+.wire-ticker {
+  background-color: var(--color-neutral);
+  color: var(--color-secondary);
+  padding: 8px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--type-label-md-font);
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(243, 234, 217, 0.15);
+}
+
+.wire-ticker-badge {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 2px 6px;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+/* 15. Editorial Footer */
+footer.site-footer {
+  background-color: var(--color-neutral);
+  color: var(--color-secondary);
+  border-top: 3px solid var(--color-primary);
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+  margin-top: auto;
+}
+
+footer.site-footer a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+footer.site-footer a:hover {
+  color: #FFFFFF;
+}
+
+footer.site-footer .footer-brand {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+/* 16. Mobile Sticky Bottom Nav */
+.mobile-nav {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -2px 10px rgba(43, 42, 36, 0.08);
+}
+
+.mobile-nav .nav-item {
+  color: var(--color-neutral);
+  font-family: var(--type-label-md-font);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.mobile-nav .nav-item.active {
+  color: var(--color-primary);
+}
+
+/* 17. Micro-Interactions & Editorial Polish */
+.card-title a {
+  transition: color var(--transition-fast);
+}
+
+.card-title a:hover {
+  color: var(--color-primary) !important;
+}
+
+.topic-card {
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.topic-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 6px 14px rgba(75, 122, 61, 0.12) !important;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.border-moss { border-color: var(--color-primary) !important; }
+.bg-parchment { background-color: var(--color-secondary) !important; }
+.bg-canvas { background-color: var(--color-canvas) !important; }
+.text-moss { color: var(--color-primary) !important; }
+.text-charcoal { color: var(--color-neutral) !important; }
+
+/* Interactive Toast Notification */
+.techverse-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--color-neutral);
+  color: var(--color-secondary);
+  border: 1px solid var(--color-primary);
+  padding: 12px 18px;
+  font-family: var(--type-label-md-font);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  z-index: 10000;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.techverse-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Quick Bookmark Button inside Article Cards */
+.card-bookmark-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.card-bookmark-btn:hover {
+  color: var(--color-primary);
+  transform: scale(1.15);
+}
+
+.card-bookmark-btn.active {
+  color: var(--color-primary);
+}
+
+/* Print Stylesheet for High-End Reading Output */
+@media print {
+  #wall {
+    background: #FFFFFF !important;
+  }
+  #gl,
+  .site-header,
+  .site-footer,
+  .mobile-nav,
+  .edition-bar,
+  .wire-ticker,
+  #article-save-btn,
+  #article-share-btn,
+  #comments,
+  .breadcrumb,
+  aside {
+    display: none !important;
+  }
+  .article-body {
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #000000 !important;
+  }
+  .display-lg {
+    font-size: 26pt !important;
+  }
+}

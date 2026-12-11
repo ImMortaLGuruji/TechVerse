@@ -1,0 +1,30 @@
+# Environment configuration
+.env
+
+# Dependencies
+node_modules/
+vendor/
+composer.phar
+
+# Writable runtime storage
+writable/cache/*
+!writable/cache/.gitkeep
+writable/debugbar/*
+!writable/debugbar/.gitkeep
+writable/logs/*
+!writable/logs/.gitkeep
+writable/session/*
+!writable/session/.gitkeep
+writable/uploads/*
+!writable/uploads/.gitkeep
+
+# Public uploads
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Temporary test artifacts
+tests/test_cookies.txt
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db

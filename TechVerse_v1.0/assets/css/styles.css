@@ -1,0 +1,137 @@
+/* ==========================================================================
+   TechVerse — Custom CSS Overrides (on top of Bootstrap 5)
+   
+   Teaching Note:
+   Bootstrap 5 provides 95% of our styling (layout, grid, typography, colors,
+   buttons, cards, forms, tables). This custom CSS file ONLY contains the few
+   editorial styles that Bootstrap does not include out-of-the-box:
+   1. Editorial serif font for article body text
+   2. Fixed aspect-ratio heights for news image boxes
+   3. Line-clamp for multi-line text truncation
+   4. Minimal active indicators for navigation
+   ========================================================================== */
+
+/* 1. CSS Custom Properties (Variables) */
+:root {
+  --font-serif: "Newsreader", Georgia, Cambria, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* 2. Base Typography */
+body {
+  font-family: var(--font-sans);
+  color: #0f172a;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 3. Navigation Active Underline Indicator */
+.navbar .nav-link {
+  position: relative;
+}
+.navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0.5rem;
+  right: 0.5rem;
+  height: 2px;
+  background-color: #0f172a;
+}
+
+/* 4. Home Page Image Containers (Aspect Ratios & Background Fallbacks) */
+.featured-image-box {
+  height: 320px;
+  background-color: #0f172a;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.top-news-thumb {
+  width: 80px;
+  height: 80px;
+  background-color: #1e293b;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.latest-card-image {
+  height: 160px;
+  background-color: #1e293b;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.saved-row-thumb {
+  background-color: #1e293b;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 5. Article Detail Page Styles */
+.article-main-image {
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.article-body-text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: #1e293b;
+}
+
+/* 6. Utility: Line Clamp (Truncate text to 2 lines with ellipsis) */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 7. Topics Grid Cards & Interactive Hovers */
+.topic-box-card {
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+  cursor: pointer;
+}
+.topic-box-card:hover {
+  transform: translateY(-2px);
+  border-color: #0f172a !important;
+}
+.topic-box-card.active {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+/* 8. Search & Saved Row Thumbnails */
+.search-row-thumb,
+.saved-row-thumb {
+  width: 96px;
+  height: 68px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* 9. Desktop Border Separator (Between Featured Story and Top News) */
+@media (min-width: 992px) {
+  .border-start-lg {
+    border-left: 1px solid #dee2e6 !important;
+  }
+}
+
+/* 10. Mobile Bottom Navigation Spacing Offset */
+@media (max-width: 991px) {
+  body {
+    padding-bottom: 75px;
+  }
+  .site-footer {
+    padding-bottom: 85px !important;
+  }
+}

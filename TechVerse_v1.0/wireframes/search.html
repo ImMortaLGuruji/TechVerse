@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireframe — Search | TechVerse</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <style>
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .wf-card {
+        border: 2px solid #222;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom border-2 border-dark py-3 bg-white">
+      <div
+        class="container d-flex flex-wrap align-items-center justify-content-between gap-3"
+      >
+        <a
+          href="index.html"
+          class="navbar-brand fw-bold fs-4 text-dark text-decoration-none"
+          >[LOGO] TechVerse</a
+        >
+        <nav aria-label="Main navigation">
+          <ul class="nav gap-2">
+            <li class="nav-item">
+              <a href="index.html" class="btn btn-outline-dark btn-sm">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="category.html" class="btn btn-outline-dark btn-sm"
+                >Topics</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="search.html" class="btn btn-dark btn-sm">Search</a>
+            </li>
+            <li class="nav-item">
+              <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container my-4 flex-grow-1" style="max-width: 860px">
+      <h1 class="h3 fw-bold mb-3">Search Articles</h1>
+      <form class="input-group mb-4">
+        <input
+          type="search"
+          class="form-control border-dark"
+          placeholder="Search headlines, authors, topics..."
+        />
+        <button type="button" class="btn btn-dark">Search</button>
+      </form>
+
+      <ul class="nav nav-tabs border-dark mb-4">
+        <li class="nav-item">
+          <a class="nav-link active border-dark text-dark fw-bold" href="#"
+            >All (3)</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="#">Articles (2)</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="#">Authors (1)</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="#">Topics (1)</a>
+        </li>
+      </ul>
+
+      <section class="d-flex flex-column gap-3" aria-label="Search Results">
+        <article class="wf-card p-3">
+          <span class="badge border border-dark text-dark mb-1">TOPIC</span>
+          <h2 class="h5 fw-bold">
+            <a href="article.html" class="text-dark text-decoration-none"
+              >Matching Search Result #1</a
+            >
+          </h2>
+          <p class="small text-secondary mb-1">
+            Excerpt matching search query placeholder.
+          </p>
+          <small class="text-muted">Author &bull; Date</small>
+        </article>
+        <article class="wf-card p-3">
+          <span class="badge border border-dark text-dark mb-1">TOPIC</span>
+          <h2 class="h5 fw-bold">
+            <a href="article.html" class="text-dark text-decoration-none"
+              >Matching Search Result #2</a
+            >
+          </h2>
+          <p class="small text-secondary mb-1">
+            Excerpt matching search query placeholder.
+          </p>
+          <small class="text-muted">Author &bull; Date</small>
+        </article>
+      </section>
+    </main>
+
+    <footer class="border-top border-2 border-dark py-3 mt-auto bg-light">
+      <div class="container small">
+        TechVerse Wireframe &bull; Search Results Screen
+      </div>
+    </footer>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireframe — Home | TechVerse</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <style>
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .wf-box {
+        border: 2px dashed #555;
+        background: #f4f4f4;
+      }
+      .wf-img {
+        border: 2px solid #222;
+        background: #e9e9e9;
+        min-height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #444;
+        font-family: monospace;
+      }
+      .wf-thumb {
+        border: 2px solid #222;
+        background: #e9e9e9;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-family: monospace;
+        flex-shrink: 0;
+      }
+      .wf-card {
+        border: 2px solid #222;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom border-2 border-dark py-3 bg-white">
+      <div
+        class="container d-flex flex-wrap align-items-center justify-content-between gap-3"
+      >
+        <a
+          href="index.html"
+          class="navbar-brand fw-bold fs-4 text-dark text-decoration-none"
+          >[LOGO] TechVerse</a
+        >
+        <nav aria-label="Main navigation">
+          <ul class="nav gap-2">
+            <li class="nav-item">
+              <a href="index.html" class="btn btn-dark btn-sm">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="category.html" class="btn btn-outline-dark btn-sm"
+                >Topics</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="search.html" class="btn btn-outline-dark btn-sm"
+                >Search</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container my-4 flex-grow-1">
+      <div class="row g-4 mb-4">
+        <section class="col-lg-8" aria-label="Featured Story">
+          <article class="wf-card p-3 h-100">
+            <div class="wf-img mb-3">[ HERO IMAGE 16:9 ]</div>
+            <span class="badge border border-dark text-dark mb-2"
+              >CATEGORY TAG</span
+            >
+            <h1 class="h3 fw-bold">
+              <a href="article.html" class="text-dark text-decoration-none"
+                >Featured Headline Placeholder Title</a
+              >
+            </h1>
+            <p class="text-secondary">
+              Two-line editorial summary / excerpt placeholder describing the
+              main technology story.
+            </p>
+            <footer class="small text-muted">
+              By Author Name &bull; Date &bull; 5 min read
+            </footer>
+          </article>
+        </section>
+
+        <aside class="col-lg-4" aria-label="Top News">
+          <div class="wf-box p-3 h-100">
+            <h2 class="h5 fw-bold border-bottom border-dark pb-2 mb-3">
+              Top News
+            </h2>
+            <div class="d-flex flex-column gap-3">
+              <article class="d-flex gap-3 align-items-center">
+                <div class="wf-thumb">[IMG]</div>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">
+                    <a
+                      href="article.html"
+                      class="text-dark text-decoration-none"
+                      >Top Story #1 Headline</a
+                    >
+                  </h3>
+                  <small class="text-muted">Source &bull; Date</small>
+                </div>
+              </article>
+              <article class="d-flex gap-3 align-items-center">
+                <div class="wf-thumb">[IMG]</div>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">
+                    <a
+                      href="article.html"
+                      class="text-dark text-decoration-none"
+                      >Top Story #2 Headline</a
+                    >
+                  </h3>
+                  <small class="text-muted">Source &bull; Date</small>
+                </div>
+              </article>
+              <article class="d-flex gap-3 align-items-center">
+                <div class="wf-thumb">[IMG]</div>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">
+                    <a
+                      href="article.html"
+                      class="text-dark text-decoration-none"
+                      >Top Story #3 Headline</a
+                    >
+                  </h3>
+                  <small class="text-muted">Source &bull; Date</small>
+                </div>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section aria-label="Latest News">
+        <div
+          class="d-flex justify-content-between align-items-center border-bottom border-dark pb-2 mb-3"
+        >
+          <h2 class="h4 fw-bold mb-0">Latest News</h2>
+          <a href="category.html" class="btn btn-outline-dark btn-sm"
+            >Explore All &rarr;</a
+          >
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          <div class="col">
+            <article class="card wf-card h-100">
+              <div class="wf-img" style="min-height: 150px">[ CARD IMAGE ]</div>
+              <div class="card-body">
+                <span class="badge border border-dark text-dark mb-2">AI</span>
+                <h3 class="h6 fw-bold">
+                  <a href="article.html" class="text-dark text-decoration-none"
+                    >Latest Story Title 1</a
+                  >
+                </h3>
+                <p class="small text-secondary mb-0">
+                  Short article excerpt placeholder text.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card wf-card h-100">
+              <div class="wf-img" style="min-height: 150px">[ CARD IMAGE ]</div>
+              <div class="card-body">
+                <span class="badge border border-dark text-dark mb-2"
+                  >Space</span
+                >
+                <h3 class="h6 fw-bold">
+                  <a href="article.html" class="text-dark text-decoration-none"
+                    >Latest Story Title 2</a
+                  >
+                </h3>
+                <p class="small text-secondary mb-0">
+                  Short article excerpt placeholder text.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card wf-card h-100">
+              <div class="wf-img" style="min-height: 150px">[ CARD IMAGE ]</div>
+              <div class="card-body">
+                <span class="badge border border-dark text-dark mb-2"
+                  >Security</span
+                >
+                <h3 class="h6 fw-bold">
+                  <a href="article.html" class="text-dark text-decoration-none"
+                    >Latest Story Title 3</a
+                  >
+                </h3>
+                <p class="small text-secondary mb-0">
+                  Short article excerpt placeholder text.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top border-2 border-dark py-3 mt-auto bg-light">
+      <div class="container d-flex flex-wrap justify-content-between small">
+        <span>TechVerse Wireframe &bull; Home Screen</span>
+        <span
+          ><a href="admin-articles.html" class="text-dark"
+            >Admin Dashboard Wireframe</a
+          ></span
+        >
+      </div>
+    </footer>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

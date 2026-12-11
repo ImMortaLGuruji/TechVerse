@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: techverse
+      DB_USER: techverse_user
+      DB_PASS: techverse_pass
+      APP_ENV: production
+      APP_URL: http://localhost:8000
+    depends_on:
+      - db
+    volumes:
+      - .:/var/www/html
+      - uploads_data:/var/www/html/uploads
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: techverse
+      MYSQL_USER: techverse_user
+      MYSQL_PASSWORD: techverse_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+
+volumes:
+  db_data:
+  uploads_data:

@@ -1,0 +1,14 @@
+# Environment configuration
+.env
+
+# Dependencies
+node_modules/
+vendor/
+
+# Temporary storage & uploads
+uploads/*
+!uploads/.gitkeep
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db

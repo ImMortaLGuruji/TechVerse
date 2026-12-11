@@ -1,0 +1,42 @@
+# Environment configuration
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Dependencies
+node_modules/
+vendor/
+composer.phar
+
+# CodeIgniter 4 writable runtime storage
+**/writable/cache/*
+!**/writable/cache/index.html
+**/writable/debugbar/*
+!**/writable/debugbar/index.html
+**/writable/logs/*
+!**/writable/logs/index.html
+**/writable/session/*
+!**/writable/session/index.html
+**/writable/uploads/*
+!**/writable/uploads/index.html
+
+# Uploaded media
+TechVerse_v1.0/uploads/*
+!TechVerse_v1.0/uploads/.gitkeep
+TechVerse_v2.0/public/uploads/*
+!TechVerse_v2.0/public/uploads/.gitkeep
+
+# Temporary test artifacts & logs
+**/tests/test_cookies.txt
+*.log
+
+# Course outline PDF
+ECS303_Web_Technologies_Course_Outline_2026.pdf
+
+# IDE & OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

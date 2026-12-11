@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireframe — Add/Edit Article | TechVerse</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <style>
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .wf-card {
+        border: 2px solid #222;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom border-2 border-dark py-3 bg-dark text-white">
+      <div
+        class="container-fluid px-4 d-flex align-items-center justify-content-between"
+      >
+        <span class="fw-bold fs-5">[LOGO] TechVerse Admin</span>
+        <a href="admin-articles.html" class="btn btn-outline-light btn-sm"
+          >&larr; Back to Articles</a
+        >
+      </div>
+    </header>
+
+    <main class="container-fluid px-4 my-4 flex-grow-1">
+      <h1 class="h3 fw-bold mb-4">Add / Edit Article</h1>
+      <form action="admin-articles.html" class="row g-4">
+        <div class="col-lg-8">
+          <div class="wf-card p-4">
+            <div class="mb-3">
+              <label for="wf-title" class="form-label fw-bold">Headline</label>
+              <input
+                id="wf-title"
+                type="text"
+                class="form-control border-dark"
+                placeholder="Enter article headline"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="wf-topic" class="form-label fw-bold">Category</label>
+              <select id="wf-topic" class="form-select border-dark">
+                <option>AI</option>
+                <option>Space</option>
+                <option>Cybersecurity</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="wf-excerpt" class="form-label fw-bold"
+                >Summary / Excerpt</label
+              >
+              <textarea
+                id="wf-excerpt"
+                class="form-control border-dark"
+                rows="2"
+                placeholder="Short summary..."
+              ></textarea>
+            </div>
+            <div class="mb-0">
+              <label for="wf-content" class="form-label fw-bold"
+                >Body Content</label
+              >
+              <textarea
+                id="wf-content"
+                class="form-control border-dark"
+                rows="8"
+                placeholder="Full article content..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <aside class="col-lg-4">
+          <div class="wf-card p-4">
+            <h2 class="h6 fw-bold border-bottom border-dark pb-2 mb-3">
+              Publishing &amp; Media
+            </h2>
+            <div class="mb-3">
+              <label for="wf-image" class="form-label fw-bold"
+                >Featured Image Upload</label
+              >
+              <input
+                id="wf-image"
+                type="file"
+                class="form-control border-dark"
+              />
+            </div>
+            <div class="form-check mb-3">
+              <input
+                id="wf-pub"
+                type="checkbox"
+                class="form-check-input border-dark"
+                checked
+              />
+              <label for="wf-pub" class="form-check-label fw-bold"
+                >Published</label
+              >
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-dark">Save Article</button>
+              <a href="admin-articles.html" class="btn btn-outline-dark"
+                >Cancel</a
+              >
+            </div>
+          </div>
+        </aside>
+      </form>
+    </main>
+
+    <footer class="border-top border-2 border-dark py-3 mt-auto bg-light">
+      <div class="container-fluid px-4 small">
+        TechVerse Wireframe &bull; Add/Edit Article Form Screen
+      </div>
+    </footer>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

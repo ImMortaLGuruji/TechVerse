@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "TechVerse REST API v1",
+    "_postman_id": "a7e2c1b0-4d3f-4c9a-9f1a-1234567890ab",
+    "description": "Versioned REST API (/api/v1) for TechVerse News App (ECS303 CodeIgniter 4).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login (Issue Bearer Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('token', json.token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@techverse.io\",\n  \"password\": \"admin123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/auth/login"
+      }
+    },
+    {
+      "name": "Auth - Current User (Me)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/v1/auth/me"
+      }
+    },
+    {
+      "name": "Topics - List All",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/topics"
+      }
+    },
+    {
+      "name": "Articles - List (Paginated & Filtered)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/articles?page=1&limit=6"
+      }
+    },
+    {
+      "name": "Articles - Show by ID or Slug",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/articles/1"
+      }
+    },
+    {
+      "name": "Articles - Create (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topic_id\": 1,\n  \"title\": \"Postman API Test Article\",\n  \"excerpt\": \"Testing REST API article creation via Postman.\",\n  \"content\": \"Full article body content created via the CodeIgniter 4 REST API v1 endpoint.\",\n  \"author\": \"API Tester\",\n  \"published\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/articles"
+      }
+    },
+    {
+      "name": "Articles - Update (Protected)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman API Test Article [Updated]\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/articles/1"
+      }
+    },
+    {
+      "name": "Articles - Delete (Protected)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/v1/articles/999"
+      }
+    },
+    {
+      "name": "Comments - List for Article",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/articles/1/comments"
+      }
+    },
+    {
+      "name": "Comments - Post Comment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author_name\": \"Postman Reader\",\n  \"body\": \"Great coverage of the new architecture!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/articles/1/comments"
+      }
+    }
+  ]
+}
